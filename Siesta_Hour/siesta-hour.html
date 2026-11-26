@@ -26,7 +26,10 @@
     --wall-lit:#F6EFE0;
     --wall-shadow:#C9BBA0;
     --roof:#8B3A22;
-    --shutter:#38516B;
+    --shutter:#1E8F89;
+    --pot:#9C5A36;
+    --bloom-a:#D8566B;
+    --bloom-b:#F0C8B0;
     --ground-strip:#BBAD8E;
   }
 
@@ -45,7 +48,10 @@
       --wall-lit:#3A4F62;
       --wall-shadow:#1C2834;
       --roof:#5B2C1E;
-      --shutter:#D6A857;
+      --shutter:#4FD1C5;
+      --pot:#6E3F26;
+      --bloom-a:#E07A8A;
+      --bloom-b:#F2D9C4;
       --ground-strip:#1C252E;
     }
   }
@@ -64,7 +70,10 @@
     --wall-lit:#3A4F62;
     --wall-shadow:#1C2834;
     --roof:#5B2C1E;
-    --shutter:#D6A857;
+    --shutter:#4FD1C5;
+    --pot:#6E3F26;
+    --bloom-a:#E07A8A;
+    --bloom-b:#F2D9C4;
     --ground-strip:#1C252E;
   }
 
@@ -80,13 +89,22 @@
   img,[data-illustration]{max-width:100%;}
 
   .wrap{
+    width:100%;
     max-width:1040px;
     margin:0 auto;
     padding-inline:24px;
   }
 
+  /* ---------- Intro (full-viewport) ---------- */
+  .intro{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
   /* ---------- Hero ---------- */
   .hero{
+    flex:0 0 auto;
     padding-block:72px 0;
   }
   .clock{
@@ -137,6 +155,10 @@
   /* ---------- Skyline strip ---------- */
   .skyline{
     margin-top:56px;
+    flex:1 1 auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
     background:linear-gradient(to bottom, var(--sky) 0%, var(--sky) 62%, var(--ground-strip) 62%, var(--ground-strip) 100%);
     overflow:hidden;
     border-top:1px solid var(--rule);
@@ -153,16 +175,22 @@
     to{ background-position:100% 0; }
   }
   .houses{
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-evenly;
-    gap:clamp(6px, 2vw, 22px);
-    padding:28px 16px 0;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    justify-items:center;
+    align-items:end;
+    gap:20px;
+    padding-block:28px 0;
     min-height:150px;
+    flex-shrink:0;
+  }
+  @media (max-width:760px){
+    .houses{ grid-template-columns:1fr; }
   }
   .house{
     position:relative;
-    width:clamp(44px, 9vw, 92px);
+    width:clamp(56px, 11vw, 110px);
+    aspect-ratio:5 / 6;
     background:var(--wall-lit);
     border:1px solid var(--rule);
     border-bottom:none;
@@ -190,6 +218,29 @@
     height:16%;
     background:var(--shutter);
     border-radius:3px;
+  }
+  .house .planter{
+    position:absolute;
+    left:50%;
+    top:44%;
+    transform:translateX(-50%);
+    width:34%;
+    height:6%;
+    background:var(--pot);
+    border-radius:1px 1px 2px 2px;
+  }
+  .house .planter::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:100%;
+    transform:translateX(-50%);
+    width:130%;
+    height:170%;
+    background:
+      radial-gradient(circle at 22% 65%, var(--bloom-a) 30%, transparent 32%),
+      radial-gradient(circle at 50% 30%, var(--bloom-b) 32%, transparent 34%),
+      radial-gradient(circle at 78% 65%, var(--bloom-a) 30%, transparent 32%);
   }
   .house.roofline::before{
     content:"";
@@ -322,44 +373,108 @@
   .closing .meta span:first-child::before{ content:none; margin:0; }
 
   footer.pad{ height:8px; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:none;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- Ambient sound toggle ---------- */
+  .sound-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:5;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:var(--surface-raised);
+    color:var(--text-muted);
+    font-family:'Work Sans', sans-serif;
+    font-size:0.78rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    cursor:pointer;
+  }
+  .sound-toggle[aria-pressed="true"]{
+    color:var(--accent);
+    border-color:var(--accent);
+  }
+  .sound-toggle .dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:currentColor;
+    opacity:0.5;
+  }
+  .sound-toggle[aria-pressed="true"] .dot{
+    opacity:1;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .sound-toggle[aria-pressed="true"] .dot{
+      animation:pulse 1.6s ease-in-out infinite;
+    }
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.8); opacity:0.5; }
+  }
+  @media (max-width:600px){
+    .sound-toggle{ top:12px; right:12px; padding:7px 12px; font-size:0.72rem; }
+  }
 </style>
 
 <main>
-  <div class="wrap hero">
-    <span class="clock" role="img" aria-label="time of day">2:47 PM</span>
-    <h1>Nowhere in Particular</h1>
-    <p class="lede">It is siesta, and the town has pulled its shutters to. You wander anyway — down cobbles still warm from noon, between walls the colour of salt, past doors painted the red of dried peppers. No one is awake to notice you. <em>That is the whole point.</em></p>
-  </div>
-
-  <div class="skyline" aria-hidden="true" data-illustration>
-    <div class="houses">
-      <div class="house roofline"><span class="door"></span></div>
-      <div class="house shadow"><span class="door"></span><span class="window"></span></div>
-      <div class="house roofline"><span class="window"></span><span class="door"></span></div>
-      <div class="house"><span class="door"></span></div>
-      <div class="house shadow roofline"><span class="window"></span><span class="door"></span></div>
-      <div class="house"><span class="window"></span><span class="door"></span></div>
-      <div class="house shadow"><span class="door"></span></div>
+  <section class="intro">
+    <div class="wrap hero">
+      <span class="clock" role="img" aria-label="time of day">2:47 PM</span>
+      <h1>Nowhere in Particular</h1>
+      <p class="lede">It is siesta, and the town has pulled its shutters to. You wander anyway — down cobbles still warm from noon, between walls the colour of salt, past doors painted the red of dried peppers. No one is awake to notice you. <em>That is the whole point.</em></p>
     </div>
-  </div>
+
+    <div class="skyline" aria-hidden="true" data-illustration>
+      <div class="wrap houses">
+        <div class="house roofline"><span class="window"></span><span class="planter"></span><span class="door"></span></div>
+        <div class="house shadow"><span class="window"></span><span class="planter"></span><span class="door"></span></div>
+        <div class="house roofline shadow"><span class="window"></span><span class="planter"></span><span class="door"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <button class="sound-toggle" type="button" id="soundToggle" aria-pressed="false">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="label">Quiet sounds</span>
+  </button>
 
   <div class="wrap wander">
-    <p class="cue">You left your map at the guesthouse on purpose.</p>
-    <p>There is nowhere to be until five, so the streets are yours in a way they will not be again — narrow enough to touch both walls, quiet enough to hear a cat change its mind. Every shutter is a closed eye. Every doorway is a small, private shade. The whole town has agreed, without saying so, to disappear for three hours, and you are the only thing still moving through it.</p>
+    <p class="cue reveal">You left your map at the guesthouse on purpose.</p>
+    <p class="reveal">There is nowhere to be until five, so the streets are yours in a way they will not be again — narrow enough to touch both walls, quiet enough to hear a cat change its mind. Every shutter is a closed eye. Every doorway is a small, private shade. The whole town has agreed, without saying so, to disappear for three hours, and you are the only thing still moving through it.</p>
   </div>
 
   <div class="wrap panels">
-    <article class="panel">
+    <article class="panel reveal">
       <time datetime="14:47">2:47 PM</time>
       <h2><span>La Hora</span>The Hour</h2>
       <p>Between two and five, the town keeps an old arithmetic: shade minus sound equals peace. Grocers roll down their metal curtains. Cats take the doorsteps. Even the church bell, usually so certain of itself, waits.</p>
     </article>
-    <article class="panel">
+    <article class="panel reveal">
       <time datetime="15:15">3:15 PM</time>
       <h2><span>El Muro</span>The Walls</h2>
       <p>Lime-washed every spring against the damp, they've gone the soft white of bleached driftwood. In the alleys they lean close enough to touch both at once — one hand in sun, one in shadow, ten degrees apart.</p>
     </article>
-    <article class="panel">
+    <article class="panel reveal">
       <time datetime="16:02">4:02 PM</time>
       <h2><span>El Silencio</span>The Quiet</h2>
       <p>A shutter knocks its latch somewhere above. A fountain talks to itself in a square you haven't found yet. Your own footsteps on the stones are, for once, the loudest thing in the world.</p>
@@ -367,8 +482,8 @@
   </div>
 
   <div class="wrap closing">
-    <p class="line">Keep walking. Siesta ends at five — and so, a little, does the silence.</p>
-    <p class="meta">
+    <p class="line reveal">Keep walking. Siesta ends at five — and so, a little, does the silence.</p>
+    <p class="meta reveal">
       <span>Town unnamed</span>
       <span>No appointments kept</span>
       <span>Returning before the shops do</span>
@@ -376,3 +491,90 @@
   </div>
   <footer class="pad"></footer>
 </main>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('is-visible'); });
+  } else {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(function(el){ observer.observe(el); });
+  }
+
+  var toggle = document.getElementById('soundToggle');
+  if (!toggle) return;
+  var ctx, master, playing = false;
+
+  function buildAmbience(){
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    var drone = ctx.createOscillator();
+    drone.type = 'sine';
+    drone.frequency.value = 60;
+    var droneGain = ctx.createGain();
+    droneGain.gain.value = 0.15;
+    drone.connect(droneGain).connect(master);
+    drone.start();
+
+    var bufferSize = 2 * ctx.sampleRate;
+    var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    var data = buffer.getChannelData(0);
+    for (var i = 0; i < bufferSize; i++){ data[i] = Math.random() * 2 - 1; }
+    var noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+
+    var bandpass = ctx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.value = 3200;
+    bandpass.Q.value = 6;
+
+    var noiseGain = ctx.createGain();
+    noiseGain.gain.value = 0.05;
+
+    var lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.15;
+    var lfoGain = ctx.createGain();
+    lfoGain.gain.value = 0.04;
+    lfo.connect(lfoGain).connect(noiseGain.gain);
+    lfo.start();
+
+    noise.connect(bandpass).connect(noiseGain).connect(master);
+    noise.start();
+  }
+
+  function play(){
+    if (!ctx){ buildAmbience(); }
+    if (ctx.state === 'suspended'){ ctx.resume(); }
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2);
+    playing = true;
+    toggle.setAttribute('aria-pressed', 'true');
+    toggle.querySelector('.label').textContent = 'Hush playing';
+  }
+
+  function pause(){
+    if (!ctx) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8);
+    playing = false;
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.querySelector('.label').textContent = 'Quiet sounds';
+  }
+
+  toggle.addEventListener('click', function(){
+    playing ? pause() : play();
+  });
+})();
+</script>

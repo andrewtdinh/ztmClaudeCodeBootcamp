@@ -32,7 +32,7 @@ Siesta Hour is a single-page static website that captures the stillness of a Med
 - No required external API calls at runtime; any third-party fonts/assets must degrade gracefully if unavailable
 
 ## Design Standard Summary
-Warm, bleached-white stucco walls under harsh midday sun, deep cool shadows in narrow alleys, and muted terracotta and blue accents evoke a sun-stunned Mediterranean town. Typography and layout should feel unhurried and sparse, mirroring the emptiness of streets at siesta. Motion, where present, should be slow and drifting, never sharp or attention-grabbing.
+Warm, bleached-white stucco walls under harsh midday sun and deep cool shadows in narrow alleys evoke a sun-stunned Mediterranean town. Doors and window shutters are painted a weathered turquoise, with terracotta flower boxes of red and pink blooms softening the whitewash beneath each window. Typography and layout should feel unhurried and sparse, mirroring the emptiness of streets at siesta. Motion, where present, should be slow and drifting, never sharp or attention-grabbing.
 
 ## Success Criteria
 - A first-time visitor can describe the mood as "quiet," "sun-drenched," or "like a siesta" without being told the theme
