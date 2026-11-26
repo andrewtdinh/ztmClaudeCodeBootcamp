@@ -1,0 +1,378 @@
+<title>Siesta Hour</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --stucco:#ECE4D3;
+    --stucco-deep:#DED2B8;
+    --shade:#38516B;
+    --shade-deep:#223345;
+    --door:#A8431F;
+    --door-soft:#C97C4F;
+    --stone:#8B8372;
+    --ink:#2B2420;
+    --sun:#D6A857;
+
+    --surface:var(--stucco);
+    --surface-raised:#F6EFE0;
+    --text:var(--ink);
+    --text-muted:#6B6153;
+    --border:rgba(43,36,32,0.16);
+    --accent:var(--door);
+    --accent-soft:var(--door-soft);
+    --rule:rgba(43,36,32,0.22);
+
+    --sky:#E7D9BE;
+    --wall-lit:#F6EFE0;
+    --wall-shadow:#C9BBA0;
+    --roof:#8B3A22;
+    --shutter:#38516B;
+    --ground-strip:#BBAD8E;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --surface:#182431;
+      --surface-raised:#213040;
+      --text:#EDE4D2;
+      --text-muted:#A9B3BE;
+      --border:rgba(237,228,210,0.14);
+      --accent:var(--sun);
+      --accent-soft:#E8C07E;
+      --rule:rgba(237,228,210,0.2);
+
+      --sky:#121C27;
+      --wall-lit:#3A4F62;
+      --wall-shadow:#1C2834;
+      --roof:#5B2C1E;
+      --shutter:#D6A857;
+      --ground-strip:#1C252E;
+    }
+  }
+
+  :root[data-theme="dark"]{
+    --surface:#182431;
+    --surface-raised:#213040;
+    --text:#EDE4D2;
+    --text-muted:#A9B3BE;
+    --border:rgba(237,228,210,0.14);
+    --accent:var(--sun);
+    --accent-soft:#E8C07E;
+    --rule:rgba(237,228,210,0.2);
+
+    --sky:#121C27;
+    --wall-lit:#3A4F62;
+    --wall-shadow:#1C2834;
+    --roof:#5B2C1E;
+    --shutter:#D6A857;
+    --ground-strip:#1C252E;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--surface);
+    color:var(--text);
+    font-family:'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,[data-illustration]{max-width:100%;}
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding-inline:24px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-block:72px 0;
+  }
+  .clock{
+    display:inline-flex;
+    align-items:baseline;
+    gap:.5em;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.8rem;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+  .clock::before{
+    content:"";
+    display:inline-block;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:900;
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    margin:0.5em 0 0.4em;
+    text-wrap:balance;
+    max-width:14ch;
+  }
+  .lede{
+    font-size:clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height:1.6;
+    color:var(--text-muted);
+    max-width:38em;
+    margin:0 0 0.4em;
+  }
+  .lede em{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--accent);
+  }
+
+  /* ---------- Skyline strip ---------- */
+  .skyline{
+    margin-top:56px;
+    background:linear-gradient(to bottom, var(--sky) 0%, var(--sky) 62%, var(--ground-strip) 62%, var(--ground-strip) 100%);
+    overflow:hidden;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .skyline{
+      background-size:140% 100%;
+      animation:haze 22s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes haze{
+    from{ background-position:0% 0; }
+    to{ background-position:100% 0; }
+  }
+  .houses{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-evenly;
+    gap:clamp(6px, 2vw, 22px);
+    padding:28px 16px 0;
+    min-height:150px;
+  }
+  .house{
+    position:relative;
+    width:clamp(44px, 9vw, 92px);
+    background:var(--wall-lit);
+    border:1px solid var(--rule);
+    border-bottom:none;
+    border-top-left-radius:40% 70%;
+    border-top-right-radius:40% 70%;
+  }
+  .house.shadow{ background:var(--wall-shadow); }
+  .house .door{
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:38%;
+    height:46%;
+    background:var(--shutter);
+    border-top-left-radius:50% 60%;
+    border-top-right-radius:50% 60%;
+  }
+  .house .window{
+    position:absolute;
+    left:50%;
+    top:26%;
+    transform:translateX(-50%);
+    width:22%;
+    height:16%;
+    background:var(--shutter);
+    border-radius:3px;
+  }
+  .house.roofline::before{
+    content:"";
+    position:absolute;
+    top:-10px;
+    left:-4px;
+    right:-4px;
+    height:12px;
+    background:var(--roof);
+    border-radius:3px 3px 0 0;
+  }
+
+  /* ---------- Wander intro ---------- */
+  .wander{
+    padding-block:64px 8px;
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:18px;
+  }
+  .wander p{
+    font-size:1.1rem;
+    line-height:1.75;
+    max-width:40em;
+    margin:0;
+  }
+  .wander .cue{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:1.4rem;
+    color:var(--accent);
+    margin:0;
+  }
+
+  /* ---------- Panels ---------- */
+  .panels{
+    padding-block:48px 72px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  @media (max-width:760px){
+    .panels{ grid-template-columns:1fr; }
+  }
+  .panel{
+    background:var(--surface-raised);
+    border:1px solid var(--border);
+    border-top-left-radius:52px;
+    border-top-right-radius:52px;
+    border-bottom-left-radius:6px;
+    border-bottom-right-radius:6px;
+    padding:30px 24px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .panel:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 34px -22px rgba(0,0,0,0.35);
+    }
+  }
+  .panel time{
+    font-variant-numeric:tabular-nums;
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .panel h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.4rem;
+    margin:0;
+  }
+  .panel h2 span{
+    display:block;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--accent);
+    font-family:'Work Sans', sans-serif;
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .panel p{
+    margin:0;
+    font-size:0.98rem;
+    line-height:1.65;
+    color:var(--text-muted);
+  }
+
+  /* ---------- Closing ---------- */
+  .closing{
+    border-top:1px solid var(--rule);
+    padding-block:56px 40px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .closing p.line{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.3rem, 3vw, 1.8rem);
+    max-width:24ch;
+    text-wrap:balance;
+    margin:0;
+  }
+  .closing .meta{
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .closing .meta span::before{
+    content:"·";
+    margin-right:14px;
+    color:var(--border);
+  }
+  .closing .meta span:first-child::before{ content:none; margin:0; }
+
+  footer.pad{ height:8px; }
+</style>
+
+<main>
+  <div class="wrap hero">
+    <span class="clock" role="img" aria-label="time of day">2:47 PM</span>
+    <h1>Nowhere in Particular</h1>
+    <p class="lede">It is siesta, and the town has pulled its shutters to. You wander anyway — down cobbles still warm from noon, between walls the colour of salt, past doors painted the red of dried peppers. No one is awake to notice you. <em>That is the whole point.</em></p>
+  </div>
+
+  <div class="skyline" aria-hidden="true" data-illustration>
+    <div class="houses">
+      <div class="house roofline"><span class="door"></span></div>
+      <div class="house shadow"><span class="door"></span><span class="window"></span></div>
+      <div class="house roofline"><span class="window"></span><span class="door"></span></div>
+      <div class="house"><span class="door"></span></div>
+      <div class="house shadow roofline"><span class="window"></span><span class="door"></span></div>
+      <div class="house"><span class="window"></span><span class="door"></span></div>
+      <div class="house shadow"><span class="door"></span></div>
+    </div>
+  </div>
+
+  <div class="wrap wander">
+    <p class="cue">You left your map at the guesthouse on purpose.</p>
+    <p>There is nowhere to be until five, so the streets are yours in a way they will not be again — narrow enough to touch both walls, quiet enough to hear a cat change its mind. Every shutter is a closed eye. Every doorway is a small, private shade. The whole town has agreed, without saying so, to disappear for three hours, and you are the only thing still moving through it.</p>
+  </div>
+
+  <div class="wrap panels">
+    <article class="panel">
+      <time datetime="14:47">2:47 PM</time>
+      <h2><span>La Hora</span>The Hour</h2>
+      <p>Between two and five, the town keeps an old arithmetic: shade minus sound equals peace. Grocers roll down their metal curtains. Cats take the doorsteps. Even the church bell, usually so certain of itself, waits.</p>
+    </article>
+    <article class="panel">
+      <time datetime="15:15">3:15 PM</time>
+      <h2><span>El Muro</span>The Walls</h2>
+      <p>Lime-washed every spring against the damp, they've gone the soft white of bleached driftwood. In the alleys they lean close enough to touch both at once — one hand in sun, one in shadow, ten degrees apart.</p>
+    </article>
+    <article class="panel">
+      <time datetime="16:02">4:02 PM</time>
+      <h2><span>El Silencio</span>The Quiet</h2>
+      <p>A shutter knocks its latch somewhere above. A fountain talks to itself in a square you haven't found yet. Your own footsteps on the stones are, for once, the loudest thing in the world.</p>
+    </article>
+  </div>
+
+  <div class="wrap closing">
+    <p class="line">Keep walking. Siesta ends at five — and so, a little, does the silence.</p>
+    <p class="meta">
+      <span>Town unnamed</span>
+      <span>No appointments kept</span>
+      <span>Returning before the shops do</span>
+    </p>
+  </div>
+  <footer class="pad"></footer>
+</main>
