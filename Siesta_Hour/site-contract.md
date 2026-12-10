@@ -1,6 +1,6 @@
 # Siesta Hour — Site Contract
 
-Static, single-page site: no forms submitting to a backend, no authentication, no database. Every behaviour described below is implemented in CSS and vanilla JavaScript only, running entirely client-side.
+Static, single-page site: no forms submitting to a backend, no authentication, no database. Every behaviour described below is implemented in CSS and vanilla JavaScript only, running entirely client-side. The one external network request the page makes is the Google Fonts `@import` (Fraunces, Work Sans); the stylesheet also declares system-font fallbacks (`serif` / `ui-sans-serif, system-ui, sans-serif`) for both, so the page still renders its full layout and stays legible if that request fails or is blocked.
 
 ---
 
@@ -78,24 +78,31 @@ Sections in page order, one sentence of purpose each.
 - Standard vertical document scroll — no scroll-jacking, scroll-snap, or custom scrollbars.
 - Every section below the Hero/Illustration (Wander Intro's two lines, all 3 Story Panels, and the Closing line + meta tags) is marked for scroll reveal: each starts at `opacity:0`, offset 14px down, and fades/slides into place over 0.9s ease the first time it crosses 20% into the viewport (one shared `IntersectionObserver`, threshold 0.2). Each element reveals once and is not re-hidden on scrolling back up.
 - If `prefers-reduced-motion: reduce` is set, or `IntersectionObserver` is unsupported, all reveal content renders fully visible immediately, with no transition.
-- Independent of scroll position, the Scene Illustration's sky/ground gradient drifts slowly side to side on a continuous 22s ease-in-out alternating loop; this is suppressed entirely under reduced motion.
+- Independent of scroll position, the Scene Illustration's background is sized to 140% width and its `background-position` pans from 0% to 100% and back on a continuous 22s ease-in-out alternating loop; this is suppressed entirely under reduced motion (background fixed at 0%).
 
 ### Hover states by element type
-- **Story Panel** (`.panel`): lifts 4px and gains a soft drop shadow on hover, transitioning over 0.25s ease. Suppressed under reduced motion (no lift, no shadow change).
-- **Sound Toggle**: no dedicated hover treatment beyond the default pointer cursor; its visual state is driven by pressed/unpressed (`aria-pressed`), not by hover.
-- **Headline, body text, illustration**: no hover interaction.
+- **Story Panel** (`.panel`): lifts 4px (`translateY(-4px)`) and gains a shadow of `0 18px 34px -22px rgba(0,0,0,0.35)` on hover, transitioning over 0.25s ease. Suppressed under reduced motion (no lift, no shadow change — panel is visually static).
+- **Sound Toggle** (`<button>`): no dedicated `:hover` rule. Its only visual states are pressed/unpressed, driven by `aria-pressed` on click, not hover. Cursor is `pointer`.
+- **Every other element** (clock, headline, lede, wander cue/paragraph, panel time/heading/body text, closing line/meta tags, the illustration): no hover styling exists. There are no `<a>` links anywhere on the page, so link hover/focus states don't apply.
 
 ### Mobile layout changes
 - At viewport ≤ 760px: the Scene Illustration's 3-column house grid and the Story Panels' 3-column grid both collapse to a single stacked column.
 - At viewport ≤ 600px: the Sound Toggle shrinks (reduced padding/font-size) and sits closer to the corner (12px inset instead of 20px).
-- Headline and Lede type scale continuously via `clamp()` rather than snapping at breakpoints, holding legibility down to a 375px-wide viewport.
+- Headline scales via `clamp(2.6rem, 7vw, 5.2rem)` and the Lede via `clamp(1.05rem, 1.6vw, 1.25rem)` — continuous, not breakpoint-snapped — holding legibility down to a 375px-wide viewport per the PRD's Success Criteria.
 - No content is hidden, reordered, or removed on mobile — only column counts, spacing, and type size change.
 
 ### Transitions and animations (full catalogue)
-| Animation | Duration / easing | Trigger | Reduced-motion behaviour |
-|---|---|---|---|
-| Skyline haze pan | 22s ease-in-out, infinite alternate | Continuous, scroll-independent | Disabled — background stays static |
-| Scroll reveal fade/slide-in | 0.9s ease | First viewport intersection (20% threshold), once per element | Disabled — content shown immediately, fully visible |
-| Story Panel hover lift | 0.25s ease | Mouse hover | Disabled — no lift/shadow on hover |
-| Sound Toggle active-dot pulse | 1.6s ease-in-out, infinite | While toggle is in the "on" state | Disabled — dot stays static while on |
-| Ambient audio fade (gain ramp, not CSS) | 1.2s in / 0.8s out | Sound Toggle click (play/pause) | Unaffected — audio fade is not a visual motion cue |
+| Animation | Duration / easing | Trigger | Key values | Reduced-motion behaviour |
+|---|---|---|---|---|
+| Skyline haze pan | 22s ease-in-out, infinite alternate | Continuous, scroll-independent | `background-size:140% 100%`; position 0%→100%→0% | Disabled — background fixed at 0% |
+| Scroll reveal fade/slide-in | 0.9s ease | First viewport intersection (20% threshold via IntersectionObserver), once per element | `opacity 0→1`, `translateY(14px→0)` | Disabled — content shown immediately, fully visible |
+| Story Panel hover lift | 0.25s ease | Mouse hover | `translateY(-4px)`; `box-shadow:0 18px 34px -22px rgba(0,0,0,.35)` | Disabled — no lift/shadow |
+| Sound Toggle active-dot pulse | 1.6s ease-in-out, infinite | While toggle is in the "on" state | `scale 1→1.8`, `opacity 1→0.5` | Disabled — dot stays static while on |
+| Ambient audio fade (gain ramp, not CSS) | 1.2s in / 0.8s out | Sound Toggle click (play/pause) | Linear gain ramp (Web Audio `linearRampToValueAtTime`), 0→1 on play, 1→0 on pause | Unaffected — not a visual motion cue |
+
+### Audio composition (so two implementations sound the same)
+The ambient track is synthesized, not a file — no asset to swap in means the *recipe* below is the spec:
+- A continuous 60Hz sine-wave drone at gain 0.15.
+- A looped white-noise buffer through a bandpass filter (frequency 3200Hz, Q 6) at gain 0.05, giving a soft hiss rather than static.
+- That hiss's gain is itself modulated by a 0.15Hz LFO (depth 0.04), so it breathes slowly in and out rather than sitting at a constant level.
+- Net effect: a low hum under a slow, quiet breathing texture — never a melody, beat, or recognizable "sound effect."
