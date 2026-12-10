@@ -1,6 +1,23 @@
 # Siesta Hour — Content Model
 
-Sections listed in page order, fields kept to what's structurally necessary.
+Sections listed in page order, fields kept to what's structurally necessary. One exception: §3 Sound Toggle is numbered by its DOM insertion point, not scroll order — it's a `position:fixed` control a visitor never scrolls *to*, present at every scroll position from load onward.
+
+## PRD Justification by Section
+
+Not every section below is Must-Have. This table makes the source tier explicit so nothing is silently out of scope.
+
+| § | Section | PRD Source | Tier |
+|---|---|---|---|
+| 0 | Document Shell | Not named explicitly; inferred from Technical Constraints ("self-contained... deployable") | Inferred necessity |
+| 1 | Hero — visual | Must-Have: "Full-viewport hero imagery or illustration..." | **Must-Have** |
+| 1 | Hero — Headline/Lede text | Not named explicitly; inferred companion to the Must-Have visual (a hero needs words, not just a picture) | Inferred necessity |
+| 2 | Scene Illustration | Must-Have: "Full-viewport hero imagery or illustration..." | **Must-Have** |
+| 3 | Sound Toggle | Should-Have: "Ambient sound toggle (optional, user-initiated — no autoplay)" | Should-Have, promoted — see note at §3 |
+| 4 | Wander Intro | Should-Have: "Scroll-driven reveal of short, sparse narrative text fragments" | Should-Have, promoted — see note at §4 |
+| 5 | Story Panels | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
+| 6 | Closing | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
+
+Architecture-level Must-Haves — "single self-contained HTML page," "responsive layout," "fast load with no external runtime dependencies" — correctly have no row here: they're satisfied by implementation and `site-contract.md`'s Behaviour Spec, not by a content field.
 
 ## 0. Document Shell
 | Field | Description | Constraints |
@@ -18,9 +35,12 @@ Sections listed in page order, fields kept to what's structurally necessary.
 ## 2. Scene Illustration
 | Field | Description | Constraints |
 |---|---|---|
-| Illustration | Full-viewport decorative skyline | Marked `aria-hidden="true"`, no `alt` text of its own. Its content is not decorative-only in the accessibility sense: the Hero's **Atmosphere Lede** (§1) is the required text equivalent and must describe the same scene (whitewashed walls, siesta light, cobbled streets) so a screen-reader visitor gets the same picture without a redundant alt string on the illustration itself |
+| Illustration | Full-viewport decorative skyline | Marked `aria-hidden="true"`, no `alt` text of its own. Its content is not decorative-only in the accessibility sense: the Hero's **Atmosphere Lede** (§1) is the required text equivalent and must describe the same scene (whitewashed walls, siesta light, cobbled streets) so a screen-reader visitor gets the same picture without a redundant alt string on the illustration itself. **Visual format:** flat, minimal geometric shapes (no photorealism); palette per PRD Design Standard Summary — bleached whites, weathered turquoise doors/shutters, terracotta planter boxes |
 
 ## 3. Global Control — Sound Toggle
+
+Sourced from the *Should-Have* bullet "ambient sound toggle (optional, user-initiated — no autoplay)," not any Must-Have. It's included here, promoted to a required content field, for the same reason as §4–6: if the feature ships at all, the button needs real copy from day one rather than a placeholder. Unlike §4–6, this section is not load-bearing for the page's core atmosphere — it can be deleted wholesale if the feature is cut, without affecting any Must-Have.
+
 | Field | Description | Constraints |
 |---|---|---|
 | Toggle Label (off/on states) | Button text, e.g. "Quiet sounds" / "Hush playing" | 2–3 words per state, must not autoplay on load |
@@ -31,7 +51,7 @@ Sections 4–6 are **required Must-Have content**, not optional Should-Have flou
 
 | Field | Description | Constraints |
 |---|---|---|
-| Cue Line | Short italic hook | 1 sentence, ≤ 12 words |
+| Cue Line | Short italic hook | 1 sentence, ≤ 12 words; same present-tense, 2nd-person voice as the Hero Lede |
 | Body Paragraph | Narrative continuation | 60–90 words, same voice/tense as Hero lede |
 
 ## 5. Story Panels (repeatable, **fixed at exactly 3**)
@@ -41,14 +61,14 @@ Panel count is locked at three, one per hour of siesta (2–5pm), each advancing
 | Field | Description | Constraints |
 |---|---|---|
 | Time Stamp | Panel's moment in the afternoon | `H:MM AM/PM`, ascending order across the 3 panels |
-| Theme Label (local-language) | Short title, e.g. "La Hora" | 2 words max |
+| Theme Label (local-language) | Short title, e.g. "La Hora" | 2 words max; written in Spanish, not English — the local-language half of a bilingual pairing with Title (English) below |
 | Title (English) | Panel heading | 2–3 words |
 | Body Paragraph | Vignette text | 30–45 words, same tone as other narrative fields |
 
 ## 6. Closing
 | Field | Description | Constraints |
 |---|---|---|
-| Closing Line | Final atmospheric statement | 1 sentence, ≤ 15 words |
+| Closing Line | Final atmospheric statement | 1 sentence, ≤ 15 words; same unhurried, present-tense voice as the rest of the narrative fields |
 | Meta Tags (×3) | Small flavor labels, e.g. "Town unnamed" | 2–4 words each, deadpan/wry tone |
 
 ---
