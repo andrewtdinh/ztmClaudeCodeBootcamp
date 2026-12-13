@@ -9,9 +9,9 @@ Not every section below is Must-Have. This table makes the source tier explicit 
 | § | Section | PRD Source | Tier |
 |---|---|---|---|
 | 0 | Document Shell | Not named explicitly; inferred from Technical Constraints ("self-contained... deployable") | Inferred necessity |
-| 1 | Hero — visual | Must-Have: "Full-viewport hero imagery or illustration..." | **Must-Have** |
+| 1 | Hero — visual | Must-Have: "Full-viewport hero image evoking whitewashed streets, bougainvillea, and siesta light" | **Must-Have** |
 | 1 | Hero — Headline/Lede text | Not named explicitly; inferred companion to the Must-Have visual (a hero needs words, not just a picture) | Inferred necessity |
-| 2 | Scene Illustration | Must-Have: "Full-viewport hero imagery or illustration..." | **Must-Have** |
+| 2 | Hero Photograph | Must-Have: "Full-viewport hero image evoking whitewashed streets, bougainvillea, and siesta light" | **Must-Have** |
 | 3 | Sound Toggle | Should-Have: "Ambient sound toggle (optional, user-initiated — no autoplay)" | Should-Have, promoted — see note at §3 |
 | 4 | Wander Intro | Should-Have: "Scroll-driven reveal of short, sparse narrative text fragments" | Should-Have, promoted — see note at §4 |
 | 5 | Story Panels | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
@@ -32,10 +32,13 @@ Architecture-level Must-Haves — "single self-contained HTML page," "responsive
 | Headline | Primary title | 2–5 words, poetic not descriptive |
 | Atmosphere Lede | Scene-setting paragraph | 40–70 words, present tense, 2nd person ("you"); ends on one short emphasized clause |
 
-## 2. Scene Illustration
+## 2. Hero Photograph
+
+Field renamed from "Illustration": the Must-Have visual is a real, locally-bundled photograph (not an SVG/CSS illustration) as of the current build — see PRD Design Standard Summary for the specific scene (bougainvillea archway, Aegean-blue doors/shutters, sea view, pebble-mosaic path).
+
 | Field | Description | Constraints |
 |---|---|---|
-| Illustration | Full-viewport decorative skyline | Marked `aria-hidden="true"`, no `alt` text of its own. Its content is not decorative-only in the accessibility sense: the Hero's **Atmosphere Lede** (§1) is the required text equivalent and must describe the same scene (whitewashed walls, siesta light, cobbled streets) so a screen-reader visitor gets the same picture without a redundant alt string on the illustration itself. **Visual format:** flat, minimal geometric shapes (no photorealism); palette per PRD Design Standard Summary — bleached whites, weathered turquoise doors/shutters, terracotta planter boxes |
+| Hero Photograph | Full-viewport photograph of a Mediterranean street scene | Marked `aria-hidden="true"`, `alt=""` — decorative in markup. Its content is **not** decorative-only in the accessibility sense: the Hero's **Atmosphere Lede** (§1) is the designated text equivalent and must describe the same scene so a screen-reader visitor gets the same picture without a redundant alt string on the image itself. **Resolved:** the Lede now reads "doors painted the blue of open water," matching the photograph's blue doors/shutters — the earlier red-door wording was corrected rather than the photo changed. **Format:** a compressed web image format (WebP or equivalent), not SVG/CSS-drawn — see PRD Technical Constraints for the load-time rationale |
 
 ## 3. Global Control — Sound Toggle
 
