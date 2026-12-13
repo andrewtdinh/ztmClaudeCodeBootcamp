@@ -5,7 +5,7 @@ Siesta Hour is a single-page atmospheric website: a lone traveler wandering empt
 
 ## Stack
 Static single-page site. Constraints are hard, not preferences:
-- **One HTML file.** All markup, CSS, and JavaScript live in `siesta-hour.html` — embedded `<style>` and `<script>`, no separate asset files.
+- **One HTML file plus one bundled image.** All markup, CSS, and JavaScript live inline in `siesta-hour.html`; the only other file is the hero photograph (`BougainArchOverlookingTheAegean_3.webp`), which must ship in the same directory — no other separate asset files.
 - **No frameworks.** No React, no jQuery, no CSS framework — vanilla CSS and JavaScript only.
 - **No npm, no build tools.** No `package.json`, no bundler, no compile/transpile step. Edit the HTML file directly; it runs by opening it in a browser or serving it from any static file host.
 - **No backend.** No server, database, or authentication of any kind.
