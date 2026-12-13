@@ -17,7 +17,7 @@ Not every section below is Must-Have. This table makes the source tier explicit 
 | 5 | Story Panels | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
 | 6 | Closing | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
 
-Architecture-level Must-Haves — "single self-contained HTML page," "responsive layout," "fast load with no external runtime dependencies" — correctly have no row here: they're satisfied by implementation and `site-contract.md`'s Behaviour Spec, not by a content field.
+Architecture-level Must-Haves — "single HTML page, self-contained," "responsive layout," "fast load, with the bundled hero image optimized" — correctly have no row here: they're satisfied by implementation and `site-contract.md`'s Behaviour Spec, not by a content field.
 
 ## 0. Document Shell
 | Field | Description | Constraints |

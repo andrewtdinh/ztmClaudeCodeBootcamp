@@ -1,6 +1,6 @@
 # Siesta Hour — Site Contract
 
-Static, single-page site: no forms submitting to a backend, no authentication, no database. Every behaviour described below is implemented in CSS and vanilla JavaScript only, running entirely client-side. The one external network request the page makes is the Google Fonts `@import` (Fraunces, Work Sans); the stylesheet also declares system-font fallbacks (`serif` / `ui-sans-serif, system-ui, sans-serif`) for both, so the page still renders its full layout and stays legible if that request fails or is blocked.
+Static, single-page site: no forms submitting to a backend, no authentication, no database. Every behaviour described below is implemented in CSS and vanilla JavaScript only, running entirely client-side. The deployable bundle is two files, not one: the HTML and one locally-bundled hero image (`BougainArchOverlookingTheAegean_3.webp`) that must ship in the same directory — this is not an external dependency, just a second file in the package. The one *external network* request the page makes is the Google Fonts `@import` (Fraunces, Work Sans); the stylesheet also declares system-font fallbacks (`serif` / `ui-sans-serif, system-ui, sans-serif`) for both, so the page still renders its full layout and stays legible if that request fails or is blocked.
 
 ---
 
