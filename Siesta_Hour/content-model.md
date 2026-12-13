@@ -72,7 +72,7 @@ Panel count is locked at three, one per hour of siesta (2–5pm), each advancing
 | Field | Description | Constraints |
 |---|---|---|
 | Closing Line | Final atmospheric statement | 1 sentence, ≤ 15 words; same unhurried, present-tense voice as the rest of the narrative fields |
-| Meta Tags (×3) | Small flavor labels, e.g. "Town unnamed" | 2–4 words each, deadpan/wry tone |
+| Meta Tags (×3) | Small flavor labels, e.g. "Town unnamed" | 2–5 words each, deadpan/wry tone |
 
 ---
 
