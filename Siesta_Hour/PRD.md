@@ -11,10 +11,10 @@ Siesta Hour is a single-page static website that captures the stillness of a Med
 ## Feature List
 
 ### Must-Have (reflects static-site constraint — no backend, no database, no auth)
-- Single HTML page, self-contained (inline or locally-bundled CSS/JS, no server calls)
-- Full-viewport hero imagery or illustration evoking whitewashed streets and siesta light
+- Single HTML page, self-contained (inline CSS/JS plus one locally-bundled hero image, no server calls)
+- Full-viewport hero image evoking whitewashed streets, bougainvillea, and siesta light
 - Responsive layout that holds the atmosphere on mobile and desktop
-- Fast load with no external runtime dependencies required for core rendering
+- Fast load, with the bundled hero image optimized so it doesn't undercut that goal
 
 ### Should-Have
 - Subtle motion (e.g., slow parallax, fade-ins) to suggest wandering without distracting from stillness
@@ -27,15 +27,16 @@ Siesta Hour is a single-page static website that captures the stillness of a Med
 - Subtle easter egg (e.g., a hidden cat in a window) rewarding slow exploration
 
 ## Technical Constraints
-- Static HTML/CSS/JS only — no backend, database, or authentication
-- Must be deployable by opening the file directly or hosting on any static file server (e.g., GitHub Pages)
-- No required external API calls at runtime; any third-party fonts/assets must degrade gracefully if unavailable
+- Static HTML/CSS/JS plus one locally-bundled image asset — no backend, database, or authentication
+- Must be deployable by opening the HTML file directly or hosting on any static file server (e.g., GitHub Pages); the bundled hero image ships in the same directory as the HTML file, not referenced remotely
+- No required external API calls at runtime; the Google Fonts `@import` is the only external network request and must degrade gracefully (system-font fallback) if unavailable
+- The bundled hero image should be compressed/optimized to protect the page-load Success Criterion below — the current asset is a WebP export (~350KB, down from a ~2.9MB PNG source) to keep load time low without visible quality loss
 
 ## Design Standard Summary
-Warm, bleached-white stucco walls under harsh midday sun and deep cool shadows in narrow alleys evoke a sun-stunned Mediterranean town. Doors and window shutters are painted a weathered turquoise, with terracotta flower boxes of red and pink blooms softening the whitewash beneath each window. Typography and layout should feel unhurried and sparse, mirroring the emptiness of streets at siesta. Motion, where present, should be slow and drifting, never sharp or attention-grabbing.
+The hero is a real sun-drenched Mediterranean street photograph: whitewashed stucco walls, deep Aegean-blue doors and shutters, and a bougainvillea-covered stone archway framing a glimpse of the sea. Terracotta pots of geraniums and lavender line a black-and-white pebble-mosaic path, while warm cream and muted terracotta tones carry that same palette through the page's typography and panel borders. Layout stays unhurried and sparse, mirroring the emptiness of the streets at siesta. Motion, where present, is slow and settling, never sharp or attention-grabbing.
 
 ## Success Criteria
 - A first-time visitor can describe the mood as "quiet," "sun-drenched," or "like a siesta" without being told the theme
 - Page loads and renders the full atmosphere in under 2 seconds on a typical connection
 - Layout holds its composition and legibility from mobile (375px) to desktop (1920px) widths
-- No console errors; no network requests required for the page to render correctly
+- No console errors; no required calls to external services for the page to render correctly
