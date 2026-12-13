@@ -12,7 +12,7 @@ Sections in page order, one sentence of purpose each.
 |---|---|---|
 | 0 | Document Shell | Establishes the page's identity in the browser tab and in search/share previews. |
 | 1 | Hero | Delivers the mood and setting in the first full-viewport view so the atmosphere reads before any scrolling. |
-| 2 | Scene Illustration | Renders the whitewashed, turquoise-doored streetscape the Hero's text describes. |
+| 2 | Hero Photograph | Shows a real Mediterranean street photograph — the bougainvillea archway, blue doors/shutters, and sea view the Hero's text describes. |
 | 3 | Sound Toggle (global control) | Lets a visitor opt into a quiet ambient soundscape, persistently available, never playing uninvited. |
 | 4 | Wander Intro | Bridges from arrival to narrative, inviting the visitor to keep scrolling. |
 | 5 | Story Panels | Walks the visitor through three moments of the siesta hour, in sequence. |
@@ -33,12 +33,12 @@ Sections in page order, one sentence of purpose each.
 |---|---|---|
 | Time Indicator | Small ambient clock label | Format `H:MM AM/PM`; fixed narrative value, never live-updating or tied to the visitor's actual clock |
 | Headline | Primary title | 2–5 words, poetic not descriptive |
-| Atmosphere Lede | Scene-setting paragraph | 40–70 words, present tense, 2nd person ("you"); ends on one short emphasized clause; doubles as the text equivalent for the Scene Illustration (§2) |
+| Atmosphere Lede | Scene-setting paragraph | 40–70 words, present tense, 2nd person ("you"); ends on one short emphasized clause; doubles as the text equivalent for the Hero Photograph (§2) — must describe it accurately (e.g. the Lede's door colour must match the actual photo) |
 
-### 2. Scene Illustration
+### 2. Hero Photograph
 | Field | Description | Constraints |
 |---|---|---|
-| Illustration | Full-viewport decorative skyline (3 houses: turquoise doors, windows, terracotta flower boxes) | `aria-hidden="true"`, no `alt` text of its own — meaning conveyed via the Hero's Atmosphere Lede instead |
+| Hero Photograph | Full-viewport photograph of a Mediterranean street scene (bougainvillea archway, blue doors/shutters, sea view, pebble-mosaic path) | `aria-hidden="true"`, `alt=""` — meaning conveyed via the Hero's Atmosphere Lede instead. Real locally-bundled photo (WebP), not an SVG/CSS illustration; same image in light and dark mode |
 
 ### 3. Sound Toggle
 | Field | Description | Constraints |
@@ -63,7 +63,7 @@ Sections in page order, one sentence of purpose each.
 | Field | Description | Constraints |
 |---|---|---|
 | Closing Line | Final atmospheric statement | 1 sentence, ≤ 15 words |
-| Meta Tags (×3) | Small flavor labels, e.g. "Town unnamed" | 2–4 words each, deadpan/wry tone |
+| Meta Tags (×3) | Small flavor labels, e.g. "Town unnamed" | 2–5 words each, deadpan/wry tone |
 
 ---
 
@@ -76,17 +76,17 @@ Sections in page order, one sentence of purpose each.
 
 ### Scroll behaviour
 - Standard vertical document scroll — no scroll-jacking, scroll-snap, or custom scrollbars.
-- Every section below the Hero/Illustration (Wander Intro's two lines, all 3 Story Panels, and the Closing line + meta tags) is marked for scroll reveal: each starts at `opacity:0`, offset 14px down, and fades/slides into place over 0.9s ease the first time it crosses 20% into the viewport (one shared `IntersectionObserver`, threshold 0.2). Each element reveals once and is not re-hidden on scrolling back up.
+- Every section below the Hero/Photograph (Wander Intro's two lines, all 3 Story Panels, and the Closing line + meta tags) is marked for scroll reveal: each starts at `opacity:0`, offset 14px down, and fades/slides into place over 0.9s ease the first time it crosses 20% into the viewport (one shared `IntersectionObserver`, threshold 0.2). Each element reveals once and is not re-hidden on scrolling back up.
 - If `prefers-reduced-motion: reduce` is set, or `IntersectionObserver` is unsupported, all reveal content renders fully visible immediately, with no transition.
-- Independent of scroll position, the Scene Illustration's background is sized to 140% width and its `background-position` pans from 0% to 100% and back on a continuous 22s ease-in-out alternating loop; this is suppressed entirely under reduced motion (background fixed at 0%).
+- The Hero Photograph has no motion of its own — it's a static image (`object-fit:cover`, fills its container without distorting). The CSS-drawn skyline that used to pan here (140% background, 22s loop) was removed along with the illustration it animated.
 
 ### Hover states by element type
 - **Story Panel** (`.panel`): lifts 4px (`translateY(-4px)`) and gains a shadow of `0 18px 34px -22px rgba(0,0,0,0.35)` on hover, transitioning over 0.25s ease. Suppressed under reduced motion (no lift, no shadow change — panel is visually static).
 - **Sound Toggle** (`<button>`): no dedicated `:hover` rule. Its only visual states are pressed/unpressed, driven by `aria-pressed` on click, not hover. Cursor is `pointer`.
-- **Every other element** (clock, headline, lede, wander cue/paragraph, panel time/heading/body text, closing line/meta tags, the illustration): no hover styling exists. There are no `<a>` links anywhere on the page, so link hover/focus states don't apply.
+- **Every other element** (clock, headline, lede, wander cue/paragraph, panel time/heading/body text, closing line/meta tags, the Hero Photograph): no hover styling exists. There are no `<a>` links anywhere on the page, so link hover/focus states don't apply.
 
 ### Mobile layout changes
-- At viewport ≤ 760px: the Scene Illustration's 3-column house grid and the Story Panels' 3-column grid both collapse to a single stacked column.
+- At viewport ≤ 760px: the Story Panels' 3-column grid collapses to a single stacked column. (The Hero Photograph has no grid of its own anymore — it's one `<img>` that fills its container via `object-fit:cover` at every viewport width, no breakpoint-specific behaviour needed.)
 - At viewport ≤ 600px: the Sound Toggle shrinks (reduced padding/font-size) and sits closer to the corner (12px inset instead of 20px).
 - Headline scales via `clamp(2.6rem, 7vw, 5.2rem)` and the Lede via `clamp(1.05rem, 1.6vw, 1.25rem)` — continuous, not breakpoint-snapped — holding legibility down to a 375px-wide viewport per the PRD's Success Criteria.
 - No content is hidden, reordered, or removed on mobile — only column counts, spacing, and type size change.
@@ -94,7 +94,6 @@ Sections in page order, one sentence of purpose each.
 ### Transitions and animations (full catalogue)
 | Animation | Duration / easing | Trigger | Key values | Reduced-motion behaviour |
 |---|---|---|---|---|
-| Skyline haze pan | 22s ease-in-out, infinite alternate | Continuous, scroll-independent | `background-size:140% 100%`; position 0%→100%→0% | Disabled — background fixed at 0% |
 | Scroll reveal fade/slide-in | 0.9s ease | First viewport intersection (20% threshold via IntersectionObserver), once per element | `opacity 0→1`, `translateY(14px→0)` | Disabled — content shown immediately, fully visible |
 | Story Panel hover lift | 0.25s ease | Mouse hover | `translateY(-4px)`; `box-shadow:0 18px 34px -22px rgba(0,0,0,.35)` | Disabled — no lift/shadow |
 | Sound Toggle active-dot pulse | 1.6s ease-in-out, infinite | While toggle is in the "on" state | `scale 1→1.8`, `opacity 1→0.5` | Disabled — dot stays static while on |
