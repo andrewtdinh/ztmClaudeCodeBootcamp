@@ -1,7 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A quiet Mediterranean street at siesta hour — whitewashed walls, blue shutters, bougainvillea, and nowhere in particular to be.">
 <title>Siesta Hour</title>
+<script>
+  /* Hide reveal content only when JS runs and IntersectionObserver exists to bring it back. */
+  if ('IntersectionObserver' in window){ document.documentElement.classList.add('reveal-ready'); }
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap');
 
@@ -265,17 +272,19 @@
   footer.pad{ height:8px; }
 
   /* ---------- Scroll reveal ---------- */
-  .reveal{
+  /* Hidden state applies only under .reveal-ready (set in <head> when JS + IntersectionObserver are available),
+     so with JS off or no IntersectionObserver the content is simply visible, with no transition. */
+  .reveal-ready .reveal{
     opacity:0;
     transform:translateY(14px);
     transition:opacity 0.9s ease, transform 0.9s ease;
   }
-  .reveal.is-visible{
+  .reveal-ready .reveal.is-visible{
     opacity:1;
     transform:none;
   }
   @media (prefers-reduced-motion: reduce){
-    .reveal{ opacity:1; transform:none; transition:none; }
+    .reveal-ready .reveal{ opacity:1; transform:none; transition:none; }
   }
 
   /* ---------- Ambient sound toggle ---------- */
@@ -325,11 +334,13 @@
     .sound-toggle{ top:12px; right:12px; padding:7px 12px; font-size:0.72rem; }
   }
 </style>
+</head>
+<body>
 
 <main>
   <section class="intro">
     <div class="wrap hero">
-      <span class="clock" role="img" aria-label="time of day">2:47 PM</span>
+      <time class="clock" datetime="14:47">2:47 PM</time>
       <h1>Nowhere in Particular</h1>
       <p class="lede">It is siesta, and the town has pulled its shutters to. You wander anyway — down cobbles still warm from noon, between walls the colour of salt, past doors painted the blue of open water. No one is awake to notice you. <em>That is the whole point.</em></p>
     </div>
@@ -381,9 +392,8 @@
 <script>
 (function(){
   var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)){
-    items.forEach(function(el){ el.classList.add('is-visible'); });
-  } else {
+  /* Without IntersectionObserver, .reveal-ready was never set, so content is already visible. */
+  if ('IntersectionObserver' in window){
     var observer = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting){
@@ -444,6 +454,7 @@
     if (!ctx){ buildAmbience(); }
     if (ctx.state === 'suspended'){ ctx.resume(); }
     master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
     master.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.2);
     playing = true;
     toggle.setAttribute('aria-pressed', 'true');
@@ -453,6 +464,7 @@
   function pause(){
     if (!ctx) return;
     master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
     master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8);
     playing = false;
     toggle.setAttribute('aria-pressed', 'false');
@@ -464,3 +476,5 @@
   });
 })();
 </script>
+</body>
+</html>
