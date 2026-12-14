@@ -22,7 +22,7 @@ All colours are CSS custom properties, so every value below has a light-mode and
 | `--text` | `#2B2420` | `#EDE4D2` | Headline, body copy — warm near-black, never pure `#000` |
 | `--text-muted` | `#6B6153` | `#A9B3BE` | Lede, panel body copy, timestamps, meta labels — anything secondary |
 | `--border` | `rgba(43,36,32,.16)` | `rgba(237,228,210,.14)` | Hairline dividers, card edges |
-| `--rule` | `rgba(43,36,32,.22)` | `rgba(237,228,210,.2)` | Slightly stronger hairline — skyline band edges |
+| `--rule` | `rgba(43,36,32,.22)` | `rgba(237,228,210,.2)` | Slightly stronger hairline — the Hero Photograph's top/bottom edges and the Closing's top rule |
 
 ### Accent
 | Token | Light | Dark | Usage |
