@@ -54,8 +54,8 @@ Sections in page order, one sentence of purpose each.
 ### 5. Story Panels (fixed at exactly 3)
 | Field | Description | Constraints |
 |---|---|---|
-| Time Stamp | Panel's moment in the afternoon | `H:MM AM/PM`, ascending order across the 3 panels |
-| Theme Label (local-language) | Short title, e.g. "La Hora" | 2 words max |
+| Time Stamp | Panel's moment in the afternoon | `H:MM AM/PM`, ascending order across the 3 panels, one in each siesta hour (2, 3, 4 PM) |
+| Theme Label (local-language) | Short title, e.g. "La Hora" | 2 words max, Spanish; same meaning and number as the English Title |
 | Title (English) | Panel heading | 2–3 words |
 | Body Paragraph | Vignette text | 30–45 words, same tone as other narrative fields |
 

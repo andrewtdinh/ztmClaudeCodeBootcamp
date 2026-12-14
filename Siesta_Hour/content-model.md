@@ -9,13 +9,12 @@ Not every section below is Must-Have. This table makes the source tier explicit 
 | § | Section | PRD Source | Tier |
 |---|---|---|---|
 | 0 | Document Shell | Not named explicitly; inferred from Technical Constraints ("self-contained... deployable") | Inferred necessity |
-| 1 | Hero — visual | Must-Have: "Full-viewport hero image evoking whitewashed streets, bougainvillea, and siesta light" | **Must-Have** |
-| 1 | Hero — Headline/Lede text | Not named explicitly; inferred companion to the Must-Have visual (a hero needs words, not just a picture) | Inferred necessity |
+| 1 | Hero — Time Indicator/Headline/Lede text | Not named explicitly; inferred companion to the Must-Have visual (a hero needs words, not just a picture) | Inferred necessity |
 | 2 | Hero Photograph | Must-Have: "Full-viewport hero image evoking whitewashed streets, bougainvillea, and siesta light" | **Must-Have** |
-| 3 | Sound Toggle | Should-Have: "Ambient sound toggle (optional, user-initiated — no autoplay)" | Should-Have, promoted — see note at §3 |
-| 4 | Wander Intro | Should-Have: "Scroll-driven reveal of short, sparse narrative text fragments" | Should-Have, promoted — see note at §4 |
-| 5 | Story Panels | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
-| 6 | Closing | Should-Have: same bullet as §4 | Should-Have, promoted — see note at §4 |
+| 3 | Sound Toggle | Should-Have: "Ambient sound toggle (optional, user-initiated — no autoplay)" Should-Have, promoted to required copy if the feature ships — see note at §3 |
+| 4 | Wander Intro | Should-Have: "Scroll-driven reveal of short, sparse narrative text fragments" | Text promoted to required content; reveal animation stays Should-Have — see note at §4 |
+| 5 | Story Panels | Should-Have: same bullet as §4 | Same as §4 |
+| 6 | Closing | Should-Have: same bullet as §4 | Same as §4 |
 
 Architecture-level Must-Haves — "single HTML page, self-contained," "responsive layout," "fast load, with the bundled hero image optimized" — correctly have no row here: they're satisfied by implementation and `site-contract.md`'s Behaviour Spec, not by a content field.
 
@@ -28,7 +27,7 @@ Architecture-level Must-Haves — "single HTML page, self-contained," "responsiv
 ## 1. Hero
 | Field | Description | Constraints |
 |---|---|---|
-| Time Indicator | Small ambient clock label | Format `H:MM AM/PM`; **fixed narrative value, never live-updating.** This field belongs to Must-Have hero content and is independent of the Nice-to-Have "time-of-day aware lighting" feature — if that feature is ever built, it drives a separate lighting/theme variable, not this text field |
+| Time Indicator | Small ambient clock label | Format `H:MM AM/PM`; **fixed narrative value, never live-updating.** This field is part of the Hero text (an inferred necessity — see the table above) and is independent of the Nice-to-Have "time-of-day aware lighting" feature — if that feature is ever built, it drives a separate lighting/theme variable, not this text field |
 | Headline | Primary title | 2–5 words, poetic not descriptive |
 | Atmosphere Lede | Scene-setting paragraph | 40–70 words, present tense, 2nd person ("you"); ends on one short emphasized clause |
 
@@ -42,7 +41,7 @@ Field renamed from "Illustration": the Must-Have visual is a real, locally-bundl
 
 ## 3. Global Control — Sound Toggle
 
-Sourced from the *Should-Have* bullet "ambient sound toggle (optional, user-initiated — no autoplay)," not any Must-Have. It's included here, promoted to a required content field, for the same reason as §4–6: if the feature ships at all, the button needs real copy from day one rather than a placeholder. Unlike §4–6, this section is not load-bearing for the page's core atmosphere — it can be deleted wholesale if the feature is cut, without affecting any Must-Have.
+Sourced from the *Should-Have* bullet "ambient sound toggle (optional, user-initiated — no autoplay)," not any Must-Have. It's included here as a required content field so that, if the feature ships at all, the button has real copy from day one rather than a placeholder. That's a narrower reason than §4–6's: this section is not load-bearing for the page's core atmosphere — it can be deleted wholesale if the feature is cut, without affecting any Must-Have.
 
 | Field | Description | Constraints |
 |---|---|---|
@@ -55,7 +54,7 @@ Sections 4–6 are **required Must-Have content**, not optional Should-Have flou
 | Field | Description | Constraints |
 |---|---|---|
 | Cue Line | Short italic hook | 1 sentence, ≤ 12 words; same present-tense, 2nd-person voice as the Hero Lede |
-| Body Paragraph | Narrative continuation | 60–90 words, same voice/tense as Hero lede |
+| Body Paragraph | Narrative continuation | 60–90 words, same voice/tense as Hero Lede |
 
 ## 5. Story Panels (repeatable, **fixed at exactly 3**)
 
@@ -63,8 +62,8 @@ Panel count is locked at three, one per hour of siesta (2–5pm), each advancing
 
 | Field | Description | Constraints |
 |---|---|---|
-| Time Stamp | Panel's moment in the afternoon | `H:MM AM/PM`, ascending order across the 3 panels |
-| Theme Label (local-language) | Short title, e.g. "La Hora" | 2 words max; written in Spanish, not English — the local-language half of a bilingual pairing with Title (English) below |
+| Time Stamp | Panel's moment in the afternoon | `H:MM AM/PM`, ascending order across the 3 panels, one in each siesta hour (2:00–2:59, 3:00–3:59, 4:00–4:59 PM) |
+| Theme Label (local-language) | Short title, e.g. "La Hora" | 2 words max; written in Spanish, not English — the local-language half of a bilingual pairing with Title (English) below, so it must carry the same meaning and grammatical number as that Title (e.g. "Los Muros" ↔ "The Walls", not "El Muro") |
 | Title (English) | Panel heading | 2–3 words |
 | Body Paragraph | Vignette text | 30–45 words, same tone as other narrative fields |
 
