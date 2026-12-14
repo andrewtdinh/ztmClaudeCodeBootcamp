@@ -78,6 +78,7 @@ Sections in page order, one sentence of purpose each.
 - Standard vertical document scroll — no scroll-jacking, scroll-snap, or custom scrollbars.
 - Every section below the Hero/Photograph (Wander Intro's two lines, all 3 Story Panels, and the Closing line + meta tags) is marked for scroll reveal: each starts at `opacity:0`, offset 14px down, and fades/slides into place over 0.9s ease the first time it crosses 20% into the viewport (one shared `IntersectionObserver`, threshold 0.2). Each element reveals once and is not re-hidden on scrolling back up.
 - If `prefers-reduced-motion: reduce` is set, or `IntersectionObserver` is unsupported, all reveal content renders fully visible immediately, with no transition.
+- If JavaScript is disabled or fails to run, all reveal content is likewise fully visible from the start. The hidden starting state applies only under a `reveal-ready` class that a small inline script in `<head>` adds to `<html>` when `IntersectionObserver` is available, so content is never left at `opacity:0` with nothing to reveal it. (With JS off, the Sound Toggle stays visible but does nothing — an accepted loss, since sound is opt-in and not part of the page's core atmosphere.)
 - The Hero Photograph has no motion of its own — it's a static image (`object-fit:cover`, fills its container without distorting). The CSS-drawn skyline that used to pan here (140% background, 22s loop) was removed along with the illustration it animated.
 
 ### Hover states by element type

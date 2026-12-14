@@ -78,13 +78,13 @@ Panel count is locked at three, one per hour of siesta (2–5pm), each advancing
 
 ## Gaps between the PRD and this content model — resolved
 
-The PRD itself hasn't been amended, so these decisions live here as the authoritative tie-breaker until/unless the PRD is updated to match. Each gap below is closed with a specific decision rather than left open.
+These decisions live here as the authoritative tie-breaker; the PRD now points to this file for them rather than restating them. Each gap below is closed with a specific decision rather than left open.
 
 - **Narrative content is unspecified.** → **Resolved:** sections 4–6 are reclassified as required Must-Have content (see note under §4); only their scroll-reveal *animation* remains Should-Have. Count, length, and tone constraints are now specified per field above.
-- **No accessibility requirement for the one Must-Have visual.** → **Resolved:** the illustration stays `aria-hidden` with no alt text of its own; the Hero's Atmosphere Lede is designated the required text equivalent (see §2).
+- **No accessibility requirement for the one Must-Have visual.** → **Resolved:** the Hero Photograph stays `aria-hidden` with `alt=""` and no alt text of its own; the Hero's Atmosphere Lede is designated the required text equivalent (see §2).
 - **No document-level content requirements.** → **Resolved:** added a Meta Description field alongside Page Title in §0.
 - **Ambiguous time field.** → **Resolved:** the Time Indicator is fixed narrative text, explicitly decoupled from the deferred Nice-to-Have dynamic-lighting feature (see §1).
 - **Sound toggle copy is unaddressed.** → **Resolved:** the two label states are now a locked content field in §3, not left to implementation.
 - **Panel count (3) is an implementation choice, not a requirement.** → **Resolved:** locked at exactly 3 with the siesta-hour narrative arc as rationale (see §5).
 
-**Follow-up (not done here):** the PRD's Feature List and Design Standard Summary should eventually be updated to reference this file, so the two documents don't quietly diverge.
+**Follow-up (done):** the PRD's Feature List and Design Standard Summary now reference this file, so the two documents don't quietly diverge.
