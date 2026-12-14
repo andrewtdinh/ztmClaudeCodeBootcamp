@@ -1,6 +1,6 @@
 # Siesta Hour — Design Standard
 
-> "It's siesta time and a traveler is wandering aimlessly in a quiet, winding, cobble-stone streets, lined on both sides with white-washed stucco houses typical of the Mediterrean beach towns." — the vibe sentence this entire document translates into pixels.
+> "It's siesta time and a traveler is wandering aimlessly through quiet, winding, cobble-stone streets, lined on both sides with white-washed stucco houses typical of Mediterranean beach towns." — the vibe sentence this entire document translates into pixels.
 
 This is a reference, not a changelog: consult it before any visual decision — new component, new copy treatment, new animation — so the choice is traceable back to a rule here rather than to taste in the moment. Where today's shipped CSS drifts slightly from a rule below, that's noted inline as "current drift" rather than silently ignored.
 
